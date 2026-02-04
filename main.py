@@ -13,7 +13,6 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 
-from anghami import AnghamiClient
 
 import logging
 
@@ -66,7 +65,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-anghami_client = AnghamiClient()
 
 
 # Config (defaults act as fallback if token file missing)
@@ -336,28 +334,6 @@ async def search(
 
     raise HTTPException(status_code=400, detail="Provide one of s, a, al, v, or p")
 
-@app.get("/anghami/search/")
-async def anghami_search(s: str):
-    """Search Anghami tracks."""
-    try:
-        results = await anghami_client.search(s)
-        return {"version": API_VERSION, "data": results}
-    except Exception as e:
-        logger.error(f"Anghami search error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
-
-@app.get("/anghami/track/")
-async def anghami_track(id: str):
-    """Get Anghami track stream URL."""
-    try:
-        url = await anghami_client.get_track_url(id)
-        if not url:
-            # Fallback for testing: return a dummy or try a direct request
-            raise HTTPException(status_code=404, detail="Track not found or stream URL unavailable")
-        return {"version": API_VERSION, "data": {"url": url}}
-    except Exception as e:
-        logger.error(f"Anghami track error: {str(e)}")
-        raise HTTPException(status_code=500, detail=str(e))
 
 @app.get("/album/")
 async def get_album(
