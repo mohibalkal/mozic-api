@@ -257,7 +257,7 @@ async def authed_get_json(
 
 @app.get("/")
 async def index():
-    return {"version": API_VERSION, "Repo": "https://github.com/uimaxbai/hifi-api"}
+    return {"version": API_VERSION, "Repo": "https://github.com/mohibalkal/mozic-api"}
 
 @app.get("/info/")
 async def get_info(id: int):
